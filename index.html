@@ -357,18 +357,8 @@ input, textarea { color-scheme: dark; }
   margin-bottom: 4px;
 }
 .message.mine .messageSender { color: #f0edff; }
-.replyQuote {
-  font-size: 12px;
-  padding: 6px 8px;
-  margin-bottom: 6px;
-  border-left: 3px solid var(--pink);
-  background: rgba(0, 0, 0, 0.22);
-  border-radius: 6px;
-  color: #d6dcff;
-}
 .messageText { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
 .messageTime { font-size: 10px; opacity: .75; margin-top: 5px; text-align: right; }
-.seenStatus { font-size: 10px; color: #e2dcff; text-align: right; margin-top: 2px; opacity: .85; }
 
 .message img.attachment {
   display: block;
@@ -376,87 +366,11 @@ input, textarea { color-scheme: dark; }
   max-height: 280px;
   border-radius: 10px;
   margin-top: 7px;
-  cursor: zoom-in;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 .fileLink { display: inline-block; color: #fff; margin-top: 6px; text-decoration: underline; overflow-wrap: anywhere; }
 
-.messageActions {
-  display: flex;
-  gap: 4px;
-  justify-content: flex-end;
-  margin-top: 6px;
-  opacity: .72;
-}
-.messageAction {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(0, 0, 0, 0.22);
-  color: #eef0ff;
-  border-radius: 7px;
-  padding: 3px 7px;
-  font-size: 11px;
-}
-.messageAction.deleteAction:hover { background: rgba(255, 77, 109, 0.28); color: #ff8ca1; }
-.messageReaction {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 5px;
-  padding: 2px 8px;
-  border-radius: 14px;
-  background: rgba(233, 72, 112, 0.2);
-  border: 1px solid rgba(233, 72, 112, 0.35);
-  font-size: 12px;
-}
-.messageReaction:empty { display: none; }
-.heartBurst {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  transform: translate(-50%, -50%);
-  font-size: 42px;
-  pointer-events: none;
-  animation: heartBurst .7s ease-out forwards;
-}
-@keyframes heartBurst {
-  0% { opacity: 0; transform: translate(-50%, -35%) scale(.4); }
-  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
-  100% { opacity: 0; transform: translate(-50%, -85%) scale(.8); }
-}
-.messageEditInput {
-  width: 100%;
-  min-width: 180px;
-  background: #0b1021;
-  color: #fff;
-  border: 1px solid var(--blue);
-  border-radius: 8px;
-  padding: 8px;
-  resize: vertical;
-}
-
 .statusline { padding: 0 18px 6px; min-height: 18px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
-.typingBubble { display: flex; align-items: center; gap: 8px; }
-.typingAvatar { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; background: #26344e; display: flex; align-items: center; justify-content: center; font-size: 11px; }
-.typingAvatar img { width: 100%; height: 100%; object-fit: cover; }
-.typingDots { display: flex; gap: 3px; padding: 6px 10px; border-radius: 12px; background: #18243a; }
-.typingDots i { width: 5px; height: 5px; border-radius: 50%; background: #aeb9d3; display: block; animation: typingDot 1.2s infinite ease-in-out; }
-.typingDots i:nth-child(2) { animation-delay: .15s; }
-.typingDots i:nth-child(3) { animation-delay: .3s; }
-@keyframes typingDot { 0%,60%,100%{transform:translateY(0);opacity:.45} 30%{transform:translateY(-3px);opacity:1} }
-
-.replyBar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  background: #171f3b;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: #d6dcff;
-  flex-shrink: 0;
-}
-.replyBarText { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.replyBar button { border: 0; background: transparent; color: #ff8ca1; font-size: 16px; padding: 2px 6px; }
 
 .composer {
   display: flex;
@@ -521,7 +435,6 @@ input, textarea { color-scheme: dark; }
   font-weight: 700;
 }
 .modalButtons button.cancel { background: #242b47; }
-.modalButtons button.danger { background: #5a2233; color: #ffb3c1; }
 
 .choice, .request {
   padding: 11px 12px;
@@ -556,21 +469,14 @@ input, textarea { color-scheme: dark; }
 }
 .hint { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 6px 0 10px; }
 
-#imageViewer img {
-  max-width: 94vw;
-  max-height: 86dvh;
-  border-radius: 14px;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
-}
-
 /* MOBILE */
 @media (max-width: 750px) {
   #app { padding: 0; gap: 0; }
   .sidebar { width: 100%; border: 0; border-radius: 0; }
-  .chat { display: none; border: 0; border-radius: 0; }
+  .chat { display: none; border: 0; border-radius: 0; width: 100%; height: 100dvh; }
   #app.mobile-chat .sidebar { display: none; }
   #app.mobile-chat .chat { display: flex; }
-  #back { display: block; }
+  #back { display: inline-flex; align-items: center; justify-content: center; }
   .msgRow { max-width: 92%; }
   .chatHeader { min-height: 66px; padding: 10px 12px; gap: 8px; }
   .composer { gap: 6px; padding: 9px 10px max(9px, env(safe-area-inset-bottom)); }
@@ -607,10 +513,10 @@ input, textarea { color-scheme: dark; }
         <button id="profileButton" class="headerBtn" title="Profili düzenle">✎</button>
       </div>
     </div>
-    <button id="publicChatButton" class="sideNav">🌐 Genel Sohbet <span id="globalBadge" class="badge"></span></button>
+    <button id="publicChatButton" class="sideNav" type="button">🌐 Genel Sohbet <span id="globalBadge" class="badge"></span></button>
     <div class="sideButtons">
-      <button id="addFriend">+ Arkadaş</button>
-      <button id="createGroup">+ Grup</button>
+      <button id="addFriend" type="button">+ Arkadaş</button>
+      <button id="createGroup" type="button">+ Grup</button>
     </div>
     <div class="sidebarLists" aria-label="Arkadaşlar ve gruplar">
       <div class="sectionTitle">Arkadaşlar</div>
@@ -618,9 +524,8 @@ input, textarea { color-scheme: dark; }
       <div class="sectionTitle">Gruplar</div>
       <div id="groups" class="list"></div>
     </div>
-    <button id="requestsButton" class="sideNav">✉ İstekler <span id="requestBadge" class="badge"></span></button>
-    <button id="notificationsButton" class="sideNav">🔔 Bildirimleri Aç</button>
-    <button id="logout" class="logout">Çıkış Yap</button>
+    <button id="requestsButton" class="sideNav" type="button">✉ İstekler <span id="requestBadge" class="badge"></span></button>
+    <button id="logout" class="logout" type="button">Çıkış Yap</button>
   </aside>
 
   <main class="chat">
@@ -632,17 +537,12 @@ input, textarea { color-scheme: dark; }
         <div id="chatSub" class="chatSub">Bir arkadaş, grup veya genel sohbet seç</div>
       </div>
       <div class="headerSpacer"></div>
-      <button id="groupInfoButton" class="headerBtn hidden" type="button">Üyeler</button>
       <button id="profileHeaderButton" class="headerBtn" type="button">Profil</button>
     </div>
     <div id="messages" class="messages">
       <div class="empty">Bir sohbet seçerek başlayabilirsin.</div>
     </div>
     <div id="typingStatus" class="statusline"></div>
-    <div id="replyBar" class="replyBar hidden">
-      <span id="replyBarText" class="replyBarText"></span>
-      <button id="cancelReply" type="button" title="Yanıtı iptal et">✕</button>
-    </div>
     <div class="composer">
       <button id="emojiButton" class="tool" type="button" title="Emoji">😊</button>
       <button id="fileButton" class="tool" type="button" title="Fotoğraf/dosya">＋</button>
@@ -658,8 +558,8 @@ input, textarea { color-scheme: dark; }
     <h2>Arkadaş Ekle</h2>
     <input id="friendUsername" placeholder="Kullanıcı adı" maxlength="30">
     <div class="modalButtons">
-      <button id="sendRequest">İstek Gönder</button>
-      <button class="cancel" data-close="friendModal">İptal</button>
+      <button id="sendRequest" type="button">İstek Gönder</button>
+      <button class="cancel" type="button" data-close="friendModal">İptal</button>
     </div>
   </div>
 </div>
@@ -670,16 +570,109 @@ input, textarea { color-scheme: dark; }
     <input id="groupName" placeholder="Grup adı" maxlength="50">
     <div id="friendChoices" style="margin-bottom:12px"></div>
     <div class="modalButtons">
-      <button id="makeGroup">Grubu Oluştur</button>
-      <button class="cancel" data-close="groupModal">İptal</button>
+      <button id="makeGroup" type="button">Grubu Oluştur</button>
+      <button class="cancel" type="button" data-close="groupModal">İptal</button>
     </div>
   </div>
 </div>
 
-<div id="groupInfoModal" class="modal hidden">
+<div id="requestsModal" class="modal hidden">
   <div class="modalBox">
-    <h2 id="groupInfoTitle">Grup Üyeleri</h2>
-    <div id="groupMembersList" style="margin-bottom:12px"></div>
+    <h2>Arkadaşlık İstekleri</h2>
+    <div id="requests"></div>
     <div class="modalButtons">
-      <button id="leaveGroupBtn" class="danger">Gruptan Ayrıl</button>
-      <button class="cancel" data-close="groupInfoModal">Kapat</butto
+      <button class="cancel" type="button" data-close="requestsModal">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<div id="profileModal" class="modal hidden">
+  <div class="modalBox">
+    <h2>Profilini Düzenle</h2>
+    <div class="profileRow">
+      <div id="profilePreview" class="profilePreview"></div>
+      <div style="min-width:0;flex:1">
+        <label for="avatarFile" style="font-size:13px">Profil fotoğrafı (en fazla 300 KB)</label>
+        <input id="avatarFile" type="file" accept="image/*" style="margin-top:6px">
+      </div>
+    </div>
+    <input id="displayName" placeholder="Görünen ad (isteğe bağlı)" maxlength="30">
+    <div class="hint">Fotoğraf ve görünen ad Firebase veritabanına kaydedilir.</div>
+    <div class="modalButtons">
+      <button id="saveProfile" type="button">Kaydet</button>
+      <button class="cancel" type="button" data-close="profileModal">İptal</button>
+    </div>
+  </div>
+</div>
+
+<div id="emojiModal" class="modal hidden">
+  <div class="modalBox">
+    <h2>Emoji seç</h2>
+    <div id="emojiPanel" class="emojiPanel"></div>
+    <div class="modalButtons">
+      <button class="cancel" type="button" data-close="emojiModal">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import {
+  getDatabase, ref, set, get, push, onValue, update, remove, onDisconnect
+} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDW_5z_vOGLdXY2vZ1BtSegVXXSud6Mqo8",
+  authDomain: "t-sholick.firebaseapp.com",
+  databaseURL: "https://t-sholick-default-rtdb.firebaseio.com",
+  projectId: "t-sholick",
+  storageBucket: "t-sholick.firebasestorage.app",
+  messagingSenderId: "903414311425",
+  appId: "1:903414311425:web:16e66918d4ad7cf6412e00",
+  measurementId: "G-X9Y2GWSJHG"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const db = getDatabase(appFirebase);
+const $ = id => document.getElementById(id);
+
+let meUser = null;
+let users = {};
+let friends = {};
+let groups = {};
+let currentChat = null;
+let messageListener = null;
+let typingListener = null;
+let typingTimer = null;
+let listenerStops = [];
+let sending = false;
+let avatarData = null;
+
+function usernameKey(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_").replace(/_+/g, "_");
+}
+function showError(s) { $("error").textContent = s; }
+function stopAllListeners() {
+  listenerStops.forEach(f => f());
+  listenerStops = [];
+  if (messageListener) { messageListener(); messageListener = null; }
+  if (typingListener) { typingListener(); typingListener = null; }
+  if (typingTimer) { clearTimeout(typingTimer); typingTimer = null; }
+  if ($("typingStatus")) $("typingStatus").textContent = "";
+}
+function addStop(f) { listenerStops.push(f); }
+function handleError(prefix, e) {
+  console.error(prefix, e);
+  alert(prefix + ": " + (e?.message || "Bilinmeyen hata"));
+}
+async function hashPassword(s) {
+  const b = new TextEncoder().encode(s);
+  const h = await crypto.subtle.digest("SHA-256", b);
+  return Array.from(new Uint8Array(h)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function showAvatar(el, user) {
+  el.replaceChildren();
+  if (user?.avatar) {
+    const img = document.createElement("img");
+    img.src = user.avatar;
+    img.alt = "";
